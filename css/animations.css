@@ -1,0 +1,182 @@
+/* ============================================================
+   animations.css — floating background icons + reactive effects
+   Add this AFTER style.css. Loaded on every page via header.php.
+   ============================================================ */
+
+/* ── Floating background icons (fixed, behind all content) ── */
+.float-bg {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+  
+  .float-icon {
+    position: absolute;
+    opacity: 0.08;
+    color: var(--forest);
+    animation: floatDrift linear infinite;
+    will-change: transform;
+  }
+  
+  .float-icon svg { width: 100%; height: 100%; display: block; }
+  
+  @keyframes floatDrift {
+    0%   { transform: translate(0, 0) rotate(0deg); }
+    25%  { transform: translate(18px, -24px) rotate(8deg); }
+    50%  { transform: translate(-10px, -42px) rotate(-6deg); }
+    75%  { transform: translate(-22px, -14px) rotate(4deg); }
+    100% { transform: translate(0, 0) rotate(0deg); }
+  }
+  
+  /* Make sure real page content always sits above the float layer */
+  .topnav, .page-wrap, .site-footer { position: relative; z-index: 1; }
+  
+  /* ── Page entrance ── */
+  .page-wrap > * {
+    animation: fadeSlideUp 0.5s ease both;
+  }
+  .page-wrap > *:nth-child(2) { animation-delay: 0.05s; }
+  .page-wrap > *:nth-child(3) { animation-delay: 0.1s; }
+  .page-wrap > *:nth-child(4) { animation-delay: 0.15s; }
+  
+  @keyframes fadeSlideUp {
+    from { opacity: 0; transform: translateY(14px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  
+  /* ── Card hover lift (venue cards, stat cards, auth card) ── */
+  .venue-card, .stat-card, .auth-card {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .venue-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 34px rgba(27, 58, 47, 0.16);
+  }
+  .stat-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 22px rgba(27, 58, 47, 0.1);
+  }
+  
+  /* ── Button press ripple ── */
+  .btn {
+    position: relative;
+    overflow: hidden;
+    transform: translateZ(0);
+  }
+  .btn:active {
+    transform: scale(0.97);
+  }
+  .btn .ripple {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.5);
+    transform: scale(0);
+    animation: rippleAnim 0.5s ease-out;
+    pointer-events: none;
+  }
+  @keyframes rippleAnim {
+    to { transform: scale(3); opacity: 0; }
+  }
+  
+  /* ── Success pulse on a form-message ── */
+  .form-message.success {
+    animation: successPulse 0.4s ease;
+  }
+  @keyframes successPulse {
+    0%   { transform: scale(0.96); opacity: 0; }
+    60%  { transform: scale(1.02); }
+    100% { transform: scale(1); opacity: 1; }
+  }
+  
+  /* ── Shake on error ── */
+  .form-message.error {
+    animation: errorShake 0.4s ease;
+  }
+  @keyframes errorShake {
+    0%, 100% { transform: translateX(0); }
+    20%  { transform: translateX(-6px); }
+    40%  { transform: translateX(6px); }
+    60%  { transform: translateX(-4px); }
+    80%  { transform: translateX(4px); }
+  }
+  
+  /* ── Field focus glow (slightly stronger than default) ── */
+  .field input:focus, .field select:focus, .field textarea:focus {
+    animation: focusGlow 0.3s ease;
+  }
+  @keyframes focusGlow {
+    from { box-shadow: 0 0 0 0 rgba(201, 123, 74, 0.5); }
+    to   { box-shadow: 0 0 0 3px rgba(201, 123, 74, 0.18); }
+  }
+  
+  /* ── Checkmark badge pop (welcome / success states) ── */
+  .welcome-badge, .otp-boxes input:valid {
+    animation: badgePop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  @keyframes badgePop {
+    0%   { transform: scale(0.7); }
+    70%  { transform: scale(1.08); }
+    100% { transform: scale(1); }
+  }
+  
+  /* ── Spinner for loading buttons (reuses .btn-spinner pattern) ── */
+  .btn.is-loading {
+    pointer-events: none;
+    opacity: 0.85;
+  }
+  .btn.is-loading::after {
+    content: "";
+    display: inline-block;
+    width: 14px; height: 14px;
+    margin-left: 8px;
+    border: 2px solid rgba(255,255,255,0.4);
+    border-top-color: #fff;
+    border-radius: 50%;
+    vertical-align: -2px;
+    animation: spin 0.7s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  
+  /* ── Table row stagger-in ── */
+  .data-table tbody tr {
+    animation: fadeSlideUp 0.35s ease both;
+  }
+  .data-table tbody tr:nth-child(1) { animation-delay: 0.02s; }
+  .data-table tbody tr:nth-child(2) { animation-delay: 0.06s; }
+  .data-table tbody tr:nth-child(3) { animation-delay: 0.1s; }
+  .data-table tbody tr:nth-child(4) { animation-delay: 0.14s; }
+  .data-table tbody tr:nth-child(5) { animation-delay: 0.18s; }
+  
+  /* ── Nav link underline sweep ── */
+  .nav-links a {
+    position: relative;
+  }
+  .nav-links a:not(.nav-cta):not(.nav-logout)::after {
+    content: "";
+    position: absolute;
+    left: 0; bottom: -4px;
+    width: 0;
+    height: 2px;
+    background: var(--clay);
+    transition: width 0.25s ease;
+  }
+  .nav-links a:not(.nav-cta):not(.nav-logout):hover::after {
+    width: 100%;
+  }
+  
+  /* ── Respect reduced motion ── */
+  @media (prefers-reduced-motion: reduce) {
+    .float-icon, .page-wrap > *, .venue-card, .stat-card,
+    .form-message.success, .form-message.error, .welcome-badge,
+    .data-table tbody tr {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+  
+  /* ── Mobile: fewer/smaller floating icons for performance ── */
+  @media (max-width: 640px) {
+    .float-icon:nth-child(n+5) { display: none; }
+  }
