@@ -1,18 +1,5 @@
 <?php
-/**
- * php/auth/change_password.php
- * -------------------------------------------------------------
- * Two ways to reach this endpoint:
- *   - flow=reset   : came from forgot-password → OTP verified.
- *                    $_SESSION['reset_verified_for'] must match.
- *   - flow=account : logged-in user changing their own password.
- *                    must supply + verify current_password first.
- *
- * Protection: password history — the new password is checked
- * against the user's last 3 stored hashes (password_history table)
- * and rejected if it matches any of them.
- * -------------------------------------------------------------
- */
+
 
 declare(strict_types=1);
 require_once __DIR__ . '/../../config/config.php';
