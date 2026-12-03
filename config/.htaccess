@@ -1,0 +1,4 @@
+# Blocks ALL direct browser access to anything in config/
+# This is the enforcement for handout protection #11 — secrets
+# live in a file that cannot be opened by typing its URL.
+Require all denied

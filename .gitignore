@@ -1,0 +1,17 @@
+# Secrets — NEVER commit these (handout protection #11)
+config/config.php
+
+# Dependencies
+vendor/
+node_modules/
+
+# Logs
+logs/*.log
+
+# OS junk
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+*.swp

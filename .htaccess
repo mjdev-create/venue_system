@@ -1,0 +1,35 @@
+# ============================================================
+# Root .htaccess — security headers applied to EVERY response
+# Handout Protection #12 — Security Headers
+# ============================================================
+
+<IfModule mod_headers.c>
+    # Prevent the site from being loaded inside an <iframe> elsewhere (clickjacking)
+    Header always set X-Frame-Options "DENY"
+
+    # Stop the browser from guessing content types (MIME sniffing)
+    Header always set X-Content-Type-Options "nosniff"
+
+    # Control how much referrer info is sent when leaving the site
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+
+    # Restrict which browser features the page may use
+    Header always set Permissions-Policy "geolocation=(), microphone=(), camera=()"
+
+    # Basic Content-Security-Policy — only load scripts/styles from this origin,
+    # plus Google Fonts (used for the Fraunces/Inter typefaces in style.css)
+    Header always set Content-Security-Policy "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; script-src 'self'"
+</IfModule>
+
+# Never show directory listings
+Options -Indexes
+
+# Block access to hidden/system files (.git, .env, .gitignore, etc.)
+<FilesMatch "^\.">
+    Require all denied
+</FilesMatch>
+
+# Block direct access to .sql and .log files from the browser
+<FilesMatch "\.(sql|log|md)$">
+    Require all denied
+</FilesMatch>

@@ -1,0 +1,475 @@
+/* ============================================================
+   VenueBook — design tokens
+   Deep forest + warm clay, civic-hall notice-board feel
+   ============================================================ */
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,600;0,700;1,500&family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+  --forest:       #1B3A2F;
+  --forest-dark:  #122821;
+  --clay:         #C97B4A;
+  --clay-dark:    #A8633A;
+  --paper:        #F6F3EC;
+  --sage:         #E4E8DF;
+  --ink:          #1C1C1C;
+  --ink-soft:     #55594F;
+  --line:         #D8D4C6;
+  --danger:       #B33A3A;
+  --success:      #3A7D5C;
+
+  --font-display: 'Fraunces', serif;
+  --font-body:    'Inter', sans-serif;
+
+  --radius: 10px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  line-height: 1.5;
+}
+
+a { color: var(--forest); }
+
+/* ============================================================
+   Top navigation
+   ============================================================ */
+.topnav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--forest);
+  padding: 16px 32px;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.topnav .brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #fff;
+  text-decoration: none;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 20px;
+}
+
+.brand-mark { font-size: 22px; }
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  flex-wrap: wrap;
+}
+
+.nav-links a {
+  color: #E9E4D8;
+  text-decoration: none;
+  font-size: 14.5px;
+  font-weight: 500;
+}
+
+.nav-links a:hover { color: #fff; }
+
+.nav-user {
+  color: #B9C4B4;
+  font-size: 14px;
+}
+
+.nav-cta {
+  background: var(--clay);
+  color: #fff !important;
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-weight: 600 !important;
+}
+
+.nav-cta:hover { background: var(--clay-dark); }
+
+.nav-logout {
+  border: 1px solid #4A6459;
+  padding: 6px 14px;
+  border-radius: 999px;
+}
+
+/* ============================================================
+   Page wrap / footer
+   ============================================================ */
+.page-wrap {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 40px 24px 80px;
+  min-height: 60vh;
+}
+
+.site-footer {
+  background: var(--forest-dark);
+  color: #9FAF9F;
+  text-align: center;
+  padding: 28px 16px;
+  font-size: 13px;
+}
+
+.site-footer p { margin: 4px 0; }
+.footer-sub { opacity: 0.8; }
+.site-footer a { color: #C9D6C3; }
+
+/* ============================================================
+   Headings
+   ============================================================ */
+h1, h2, h3 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: var(--forest);
+  margin: 0 0 8px;
+}
+
+h1 { font-size: 34px; }
+h2 { font-size: 24px; }
+h3 { font-size: 18px; }
+
+.page-subtitle {
+  color: var(--ink-soft);
+  font-size: 15px;
+  margin: 0 0 28px;
+  max-width: 60ch;
+}
+
+/* ============================================================
+   Cards — venue "bulletin board" grid
+   ============================================================ */
+.venue-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 22px;
+  margin-top: 24px;
+}
+
+.venue-card {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.venue-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 28px rgba(27, 58, 47, 0.12);
+}
+
+.venue-photo {
+  height: 160px;
+  background: var(--sage);
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 40px;
+}
+
+.venue-body { padding: 18px 20px 20px; }
+
+.venue-body h3 { margin-bottom: 4px; }
+
+.venue-meta {
+  color: var(--ink-soft);
+  font-size: 13.5px;
+  margin: 0 0 10px;
+}
+
+.venue-desc {
+  font-size: 14px;
+  color: var(--ink-soft);
+  margin: 0 0 16px;
+}
+
+.btn {
+  display: inline-block;
+  padding: 10px 20px;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 14px;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  font-family: var(--font-body);
+  transition: background 0.15s ease, transform 0.1s ease;
+}
+
+.btn-primary { background: var(--clay); color: #fff; }
+.btn-primary:hover { background: var(--clay-dark); }
+.btn-primary:disabled { background: #C9BBAE; cursor: not-allowed; }
+
+.btn-ghost {
+  background: transparent;
+  border: 1px solid var(--forest);
+  color: var(--forest);
+}
+.btn-ghost:hover { background: var(--sage); }
+
+.btn-danger { background: var(--danger); color: #fff; }
+.btn-block { width: 100%; text-align: center; }
+
+/* ============================================================
+   Forms — auth card (register / login / forgot / OTP)
+   ============================================================ */
+.auth-wrap {
+  max-width: 480px;
+  margin: 0 auto;
+}
+
+.auth-card {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 36px 34px;
+}
+
+.auth-card h1 { font-size: 26px; }
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.form-grid .full { grid-column: 1 / -1; }
+
+.field { margin-bottom: 16px; }
+
+.field label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--forest);
+  margin-bottom: 6px;
+}
+
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  padding: 11px 13px;
+  font-family: var(--font-body);
+  font-size: 14.5px;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  border-color: var(--clay);
+  box-shadow: 0 0 0 3px rgba(201, 123, 74, 0.18);
+  background: #fff;
+}
+
+.field .hint {
+  font-size: 12px;
+  color: var(--ink-soft);
+  margin-top: 4px;
+}
+
+.captcha-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.captcha-row img {
+  border-radius: 6px;
+  border: 1px solid var(--line);
+}
+
+.captcha-refresh {
+  background: none;
+  border: none;
+  color: var(--forest);
+  text-decoration: underline;
+  cursor: pointer;
+  font-size: 13px;
+  font-family: var(--font-body);
+}
+
+.form-message {
+  font-size: 13.5px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  margin-bottom: 16px;
+  display: none;
+}
+
+.form-message.error {
+  display: block;
+  background: #FBE9E7;
+  color: var(--danger);
+}
+
+.form-message.success {
+  display: block;
+  background: #E5F3EB;
+  color: var(--success);
+}
+
+.switch-line {
+  text-align: center;
+  font-size: 13.5px;
+  color: var(--ink-soft);
+  margin-top: 18px;
+}
+
+.checkbox-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 13px;
+  color: var(--ink-soft);
+  margin-bottom: 18px;
+}
+
+.checkbox-row input { margin-top: 3px; }
+
+/* OTP input boxes */
+.otp-boxes {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+.otp-boxes input {
+  width: 44px;
+  height: 52px;
+  text-align: center;
+  font-size: 22px;
+  font-weight: 700;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+}
+
+.otp-boxes input:focus {
+  border-color: var(--clay);
+  box-shadow: 0 0 0 3px rgba(201, 123, 74, 0.18);
+  outline: none;
+}
+
+.otp-timer {
+  text-align: center;
+  font-size: 13px;
+  color: var(--ink-soft);
+  margin-bottom: 18px;
+}
+
+/* ============================================================
+   Tables (admin dashboard, reservations list)
+   ============================================================ */
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.data-table th, .data-table td {
+  text-align: left;
+  padding: 11px 14px;
+  font-size: 13.5px;
+  border-bottom: 1px solid var(--line);
+}
+
+.data-table th {
+  background: var(--sage);
+  color: var(--forest);
+  font-weight: 600;
+}
+
+.data-table tr:last-child td { border-bottom: none; }
+
+.badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.badge-pending  { background: #FFF3DB; color: #9A6A00; }
+.badge-approved { background: #E5F3EB; color: var(--success); }
+.badge-rejected { background: #FBE9E7; color: var(--danger); }
+.badge-cancelled{ background: #EDEDED; color: #666; }
+
+.badge-high { background: #FBE9E7; color: var(--danger); }
+.badge-med  { background: #FFF3DB; color: #9A6A00; }
+.badge-low  { background: #E8EDE6; color: var(--ink-soft); }
+
+/* ============================================================
+   Stat cards (admin dashboard)
+   ============================================================ */
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+.stat-card {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 18px 20px;
+}
+
+.stat-card .stat-num {
+  font-family: var(--font-display);
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--forest);
+}
+
+.stat-card .stat-label {
+  font-size: 13px;
+  color: var(--ink-soft);
+  margin-top: 2px;
+}
+
+/* ============================================================
+   Section dividers
+   ============================================================ */
+.section {
+  margin-bottom: 40px;
+}
+
+.section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* ============================================================
+   Mobile
+   ============================================================ */
+@media (max-width: 640px) {
+  .form-grid { grid-template-columns: 1fr; }
+  .auth-card { padding: 28px 22px; }
+  .topnav { padding: 14px 18px; }
+  h1 { font-size: 27px; }
+}

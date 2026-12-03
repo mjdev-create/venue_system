@@ -1,0 +1,7 @@
+{
+    "name": "arocha/venuebook",
+    "description": "IT 107 Final Laboratory Project — Secure Venue Reservation System",
+    "require": {
+        "phpmailer/phpmailer": "^6.9"
+    }
+}

@@ -1,0 +1,36 @@
+WHERE EACH FILE GOES
+=====================
+Copy each file into your C:\xampp\htdocs\venue_system\ project,
+matching this exact folder structure:
+
+root/index.php                              -> venue_system/index.php
+root/reservations.php                       -> venue_system/reservations.php
+root/forgot_password.php                    -> venue_system/forgot_password.php
+root/change_password.php                    -> venue_system/change_password.php
+
+js/reservations.js                          -> venue_system/js/reservations.js
+js/forgot_password.js                       -> venue_system/js/forgot_password.js
+js/change_password.js                       -> venue_system/js/change_password.js
+js/admin_dashboard.js                       -> venue_system/js/admin_dashboard.js
+js/add_admin.js                             -> venue_system/js/add_admin.js
+
+php/auth/logout.php                         -> venue_system/php/auth/logout.php
+php/auth/forgot_password_start.php          -> venue_system/php/auth/forgot_password_start.php
+php/auth/forgot_password_verify.php         -> venue_system/php/auth/forgot_password_verify.php
+php/auth/change_password.php                -> venue_system/php/auth/change_password.php
+
+php/admin/dashboard.php                     -> venue_system/php/admin/dashboard.php
+php/admin/update_reservation.php            -> venue_system/php/admin/update_reservation.php
+php/admin/add_admin.php                     -> venue_system/php/admin/add_admin.php
+php/admin/add_admin_handler.php             -> venue_system/php/admin/add_admin_handler.php
+
+php/reservations/create.php                 -> venue_system/php/reservations/create.php
+
+scripts/monitor.php                         -> venue_system/scripts/monitor.php
+
+EASIEST METHOD:
+Just copy the "root", "js", "php", "scripts" folders from this zip
+and PASTE/MERGE them directly into your venue_system folder — Windows
+will ask to merge folders and add the new files alongside your
+existing ones. Click "Replace files" only if asked (none should
+conflict with existing files, these are all new).
