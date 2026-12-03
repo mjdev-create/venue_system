@@ -47,6 +47,7 @@ $pageTitle  = $pageTitle ?? 'VenueBook';
 <link rel="stylesheet" href="<?= BASE_URL ?>/css/style.css">
 <link rel="stylesheet" href="<?= BASE_URL ?>/css/animations.css">
 <script src="<?= BASE_URL ?>/js/base-url.php"></script>
+<script src="<?= BASE_URL ?>/js/animations.js" defer></script>
 </head>
 <body>
 
