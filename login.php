@@ -13,7 +13,8 @@ $pageTitle = 'Log In';
 require __DIR__ . '/php/includes/header.php';
 ?>
 
-<div class="auth-wrap">
+<div class="auth-wrap with-illustration">
+<?php require __DIR__ . '/php/includes/auth_illustration.php'; ?>
   <div class="auth-card">
     <h1>Welcome back</h1>
     <p class="page-subtitle">Log in to manage your venue reservations.</p>
