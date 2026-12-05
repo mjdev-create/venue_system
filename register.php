@@ -13,7 +13,8 @@ $pageTitle = 'Create an Account';
 require __DIR__ . '/php/includes/header.php';
 ?>
 
-<div class="auth-wrap">
+<div class="auth-wrap with-illustration">
+<?php require __DIR__ . '/php/includes/auth_illustration.php'; ?>
   <div class="auth-card">
     <h1>Reserve a venue</h1>
     <p class="page-subtitle">Create an account to book the gymnasium, function hall, or conference room for your event.</p>
